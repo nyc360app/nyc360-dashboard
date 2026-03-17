@@ -1,0 +1,191 @@
+/*
+  تنسيقات CSS المخصصة للوحة القيادة
+  =================================
+*/
+
+:host {
+  display: block;
+}
+
+/* 1. تنسيق الشريط الجانبي (Sidebar) */
+.sidebar-wrapper {
+  background-color: #212529; /* Dark Bootstrap color */
+  color: white;
+  min-height: 100vh;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+  transition: width 0.3s ease, transform 0.3s ease;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1030;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* التأكد من أن أيقونات القائمة الجانبية (Sidebar) تكون بيضاء */
+.sidebar-wrapper svg {
+    color: white;
+    stroke: currentColor;
+}
+
+.sidebar-expanded {
+  width: 250px;
+}
+.sidebar-collapsed {
+  width: 80px;
+}
+
+/* تنسيق المحتوى الرئيسي لدفع محتوى الصفحة */
+.main-content {
+  background-color: #f8f9fa; 
+  min-height: 100vh;
+  padding-left: 250px; 
+  transition: padding-left 0.3s ease;
+}
+
+/* تطبيق المسافة عندما يكون الشريط الجانبي في وضع الانهيار على الشاشات الكبيرة فقط */
+@media (min-width: 992px) {
+  .main-content.sidebar-collapsed-content {
+    padding-left: 80px;
+  }
+}
+
+/* تنسيق العناصر داخل الشريط الجانبي */
+.nav-link-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+  margin-bottom: 0.5rem;
+  border-radius: 0.75rem; 
+  transition: background-color 0.2s, transform 0.2s;
+  color: rgba(1, 0, 0, 0.9); 
+  border: none !important;
+}
+
+.nav-link-item:hover {
+  background-color: #343a40;
+  color: rgb(241, 240, 240);
+  transform: scale(1.01);
+}
+
+.nav-link-item.active-menu {
+  background-color: #495057;
+  color: white;
+  font-weight: 600;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transform: scale(1.02);
+}
+
+/* 2. تنسيق بطاقات الإحصائيات (Stats Cards) */
+.stat-card {
+  border: 1px solid #dee2e6;
+  border-radius: 1rem;
+  overflow: hidden;
+  transition: transform 0.3s, box-shadow 0.3s;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05); /* ظل أنظف */
+}
+
+.stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* فئات الألوان المخصصة */
+.card-primary .icon-circle { background: #007bff; }
+.card-secondary .icon-circle { background: #6c757d; }
+.card-success .icon-circle { background: #198754; }
+.card-info .icon-circle { background: #0dcaf0; }
+
+.stat-card .icon-circle {
+  width: 45px;
+  height: 45px;
+  border-radius: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+/* التصحيح: جعل لون الأيقونات (stroke/fill) أبيض ليظهر على الخلفية الملونة */
+.stat-card .icon-circle svg {
+  color: white;
+  stroke: white; 
+}
+
+/* 3. تنسيق الرسوم البيانية (Charts) */
+.chart-container {
+  border: 1px solid #dee2e6;
+  border-radius: 1rem;
+  padding: 1.5rem;
+  background-color: white;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+/* تخصيص أشرطة المخطط البياني (Bar Chart) */
+.bar-chart-container {
+    height: 300px;
+    position: relative;
+    padding: 15px;
+    border-left: 1px solid #ced4da;
+    border-bottom: 1px solid #ced4da;
+}
+
+.chart-bar {
+    width: 40px;
+    margin: 0 15px;
+    background-color: #0d6efd; 
+    border-radius: 0.25rem 0.25rem 0 0;
+    transition: height 0.7s ease-out, background-color 0.2s;
+    cursor: pointer;
+}
+.chart-bar:hover {
+    background-color: #0b5ed7;
+}
+
+/* 4. تنسيق قائمة النشاطات (Activity Log) */
+.activity-item {
+    border-left: 3px solid #ced4da;
+    padding-left: 1rem;
+    position: relative;
+    margin-bottom: 1rem;
+}
+
+.activity-item:before {
+    content: '';
+    position: absolute;
+    left: -7px;
+    top: 5px;
+    width: 14px;
+    height: 14px;
+    background-color: #f8f9fa;
+    border: 3px solid #ced4da;
+    border-radius: 50%;
+    z-index: 10;
+}
+
+/* استجابة التصميم للجوال */
+@media (max-width: 991.98px) {
+  /* إخفاء الشريط الجانبي وتحريكه خارج العرض افتراضياً */
+  .sidebar-wrapper {
+    width: 0;
+    transform: translateX(-100%);
+  }
+  .sidebar-wrapper.sidebar-mobile-open {
+    width: 250px;
+    transform: translateX(0);
+  }
+  .main-content {
+    padding-left: 0;
+  }
+  .main-content.sidebar-collapsed-content {
+    padding-left: 0;
+  }
+  .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 1020;
+  }
+}

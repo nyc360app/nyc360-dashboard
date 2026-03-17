@@ -1,0 +1,115 @@
+<!-- ✅ Navbar -->
+<app-nav-bar></app-nav-bar>
+<div class="container-fluid pt-4">
+  
+  <div class="row mb-4 g-3 align-items-center">
+    <div class="col-12 col-md-4">
+      <h1 class="fs-4 fw-bold text-white mb-0" style="color: #0D6EFD !important;">NYC 🏙️ Daily</h1>
+    </div>
+    
+    <div class="col-6 col-md-3">
+      <div class="top-bar-item text-center">
+        <span class="text-muted">{{ currentTime }}</span>
+      </div>
+    </div>
+    
+    <div class="col-6 col-md-5 d-none d-md-block">
+
+    </div>
+  </div>
+
+  <div class="d-flex flex-wrap mb-5">
+    @for (tag of tags; track $index) {
+      <span class="tag-pill">#{{ tag }}</span>
+    }
+  </div>
+
+  <div class="row g-5">
+    
+    <div class="col-lg-8">
+      <div class="main-lead-card">
+        
+        <div class="main-lead-image">
+          CAPITOL HILL - EXCLUSIVE
+        </div>
+        
+        <div class="main-lead-content">
+          <p class="the-day-lead">THE DAY'S LEAD</p>
+          <h2 class="main-headline">{{ mainHeadline }}</h2>
+          <p class="text-light opacity-75">{{ leadSource }}</p>
+          
+          <div class="d-flex justify-content-between align-items-center lead-footer mt-4">
+            <div class="d-flex gap-4">
+              <span class="text-muted small">🕒 {{ leadTime }}</span>
+              <span class="text-muted small">Deep Analysis</span>
+            </div>
+            <i class="bi bi-share text-muted small cursor-pointer"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-4">
+      <h3 class="fs-5 fw-bold text-light mb-3">Quick Takes</h3>
+      
+      @for (item of quickTakes; track $index) {
+        <div class="quick-take-card" [style.border-left]="'4px solid ' + item.color">
+          <p class="quick-category" [style.color]="item.color">{{ item.category }}</p>
+          <p class="quick-headline">{{ item.headline }}</p>
+          <p class="quick-time">{{ item.time }}</p>
+        </div>
+      }
+
+      <button class="btn w-100 mt-2 view-all-btn fw-bold">
+        View All Quick Takes →
+      </button>
+      
+      <div class="local-beat-card mt-4">
+        <h4 class="fs-6 fw-bold text-light mb-2">NYC Local Beat 🗽</h4>
+        <div class="d-flex flex-column">
+          @for (local of localBeat; track $index) {
+            <div class="local-item">
+              <p class="mb-1">
+                <a href="#" class="local-title text-decoration-none">{{ local.title }}</a>
+              </p>
+              <span class="text-muted small">{{ local.source }} - {{ local.time }}</span>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="row mt-5">
+    <div class="col-12">
+      <h3 class="fs-5 fw-bold text-light mb-4 border-bottom border-secondary pb-2">🔥 Trending Now</h3>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="quick-take-card">
+            <p class="quick-category" style="color: #FFC107;">SPORT</p>
+            <p class="quick-headline">The Yankees announce major roster shakeup before winter.</p>
+            <p class="quick-time">7 hours ago</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="quick-take-card">
+            <p class="quick-category" style="color: #6C757D;">FINANCE</p>
+            <p class="quick-headline">Federal Reserve hints at next interest rate decision.</p>
+            <p class="quick-time">10 hours ago</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="quick-take-card">
+            <p class="quick-category" style="color: #0dcaf0;">TECH</p>
+            <p class="quick-headline">Exclusive look at NYC's new AI research center.</p>
+            <p class="quick-time">1 day ago</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ✅ Footer -->
+<app-footer></app-footer>

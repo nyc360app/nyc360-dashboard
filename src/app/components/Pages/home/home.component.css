@@ -1,0 +1,160 @@
+/*
+  تنسيقات لوحة أخبار نيويورك (NYC News Dashboard) - احترافية
+  ======================================================
+*/
+
+:host {
+  display: block;
+  /* الخلفية الرئيسية (Deep Black) */
+  background-color: #0A0A0A; 
+  color: #E0E0E0; /* لون النص الفاتح */
+  min-height: 100vh;
+  padding: 1.5rem;
+  font-family: 'Inter', sans-serif; /* افتراض استخدام خط حديث */
+}
+
+/* 1. تنسيق الشريط العلوي */
+.top-bar-item {
+  background-color: #171717; /* خلفية أغمق قليلاً */
+  border: 1px solid #282828;
+  border-radius: 0.75rem; /* زوايا أكثر استدارة */
+  padding: 0.6rem 1rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+}
+
+.market-update {
+  color: #198754; /* لون أخضر (Success) */
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* 2. تنسيق الـ Tags */
+.tag-pill {
+  border: 1px solid #495057; /* لون حدود أفتح لتباين أفضل */
+  color: #D3D3D3;
+  background-color: #171717;
+  padding: 0.35rem 1rem;
+  border-radius: 1.5rem; /* شكل كبسولة */
+  font-size: 0.75rem;
+  font-weight: 500;
+  margin-right: 0.6rem;
+  margin-bottom: 0.6rem;
+  cursor: pointer;
+  transition: background-color 0.3s, border-color 0.3s;
+}
+.tag-pill:hover {
+  background-color: #242424;
+  border-color: #0D6EFD; /* تلوين الحدود عند التمرير */
+}
+
+/* 3. لوحة الخبر الرئيسي (Main Lead Card) */
+.main-lead-card {
+  background-color: #1A1A1A;
+  border-radius: 1.5rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); /* ظل أكثر عمقاً */
+  padding: 0;
+  overflow: hidden;
+}
+
+.main-lead-image {
+  background-image: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.7)), ; /* placeholder image URL */
+  background-size: cover;
+  background-position: center;
+  height: 350px; /* ارتفاع أعلى */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5rem;
+  font-weight: 900;
+  color: rgba(255, 255, 255, 0.15); /* نص خافت */
+  text-transform: uppercase;
+}
+
+.main-lead-content {
+  padding: 2rem 1.5rem;
+}
+
+.the-day-lead {
+  color: #D9534F; /* أحمر داكن جذاب */
+  font-weight: 800;
+  font-size: 0.9rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.main-headline {
+  font-size: 2.5rem;
+  font-weight: 900;
+  line-height: 1.15;
+  color: white;
+  margin-bottom: 1rem;
+}
+
+.lead-footer {
+  font-size: 0.9rem;
+  color: #A0A0A0;
+}
+
+/* 4. تنسيق بطاقات Quick Takes */
+.quick-take-card {
+  background-color: #171717;
+  border: 1px solid #282828;
+  border-radius: 0.75rem;
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  transition: background-color 0.2s, border-color 0.2s;
+}
+.quick-take-card:hover {
+  background-color: #242424;
+  border-color: #0D6EFD;
+}
+
+.quick-category {
+  font-size: 0.8rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.quick-headline {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: white;
+  line-height: 1.3;
+}
+
+.quick-time {
+  font-size: 0.8rem;
+  color: #777;
+  margin-top: 0.5rem;
+}
+
+/* 5. قسم NYC Local Beat (أخبار محلية) */
+.local-beat-card {
+  background-color: #171717;
+  border: 1px solid #282828;
+  border-radius: 0.75rem;
+  padding: 1rem 1.25rem;
+  margin-top: 1rem;
+}
+
+.local-item {
+  border-bottom: 1px solid #282828;
+  padding: 0.75rem 0;
+}
+.local-item:last-child {
+  border-bottom: none;
+}
+
+.local-title {
+  font-weight: 600;
+  color: white;
+  transition: color 0.2s;
+}
+.local-title:hover {
+  color: #0D6EFD;
+}

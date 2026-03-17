@@ -1,0 +1,148 @@
+/* ملف nav-bar.component.css */
+
+.nav-bar-container {
+  background-color: #000; /* خلفية سوداء مطابقة للصورة */
+  color: #fff; /* نص أبيض */
+  font-family: Arial, sans-serif; /* خط عام */
+  padding: 0 40px; /* مسافة داخلية جانبية */
+  box-sizing: border-box;
+}
+
+/* الجزء العلوي: اللوجو والقائمة الرئيسية والأكشنز */
+.top-header {
+  display: flex;
+  justify-content: space-between; /* توزيع العناصر على الجانبين */
+  align-items: center;
+  padding: 15px 0;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  font-size: 28px; /* حجم كبير للوجو */
+  font-weight: bold;
+}
+
+.logo-icon {
+  font-size: 32px;
+  margin-right: 5px;
+  line-height: 1; /* لضمان محاذاة أيقونة البرق */
+}
+
+.logo-text {
+  letter-spacing: 1px;
+}
+
+/* قائمة الأقسام الرئيسية */
+.main-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  gap: 25px; /* مسافة بين الروابط */
+}
+
+.main-links a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  text-transform: uppercase; /* تحويل النص إلى حروف كبيرة */
+  transition: color 0.2s;
+}
+
+.main-links a:hover {
+  color: #aaa; /* لون رمادي فاتح عند التحويم */
+}
+
+/* البحث والاشتراك */
+.actions {
+  display: flex;
+  align-items: center;
+}
+
+.search-button {
+  background: none;
+  border: none;
+  color: #fff;
+  cursor: pointer;
+  margin-right: 15px;
+  padding: 5px;
+  /* حجم أيقونة البحث محدد في الـ HTML */
+}
+
+.subscribe-button {
+  background-color: #fff; /* خلفية بيضاء */
+  color: #000; /* نص أسود */
+  border: none;
+  padding: 10px 20px;
+  font-size: 16px;
+  font-weight: bold;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.subscribe-button:hover {
+  opacity: 0.9;
+}
+
+/* خطوط الفصل */
+.divider {
+  border: none;
+  height: 1px;
+  background-color: #333; /* لون رمادي غامق للخلفية السوداء */
+  margin: 0;
+}
+
+.top-divider {
+  margin-bottom: 5px;
+}
+
+/* قسم التاريخ */
+.date-section {
+  font-size: 13px;
+  color: #999;
+  padding: 10px 0;
+}
+
+/* الجزء السفلي: الروابط الفرعية */
+.sub-links-bar {
+  padding: 15px 0;
+}
+
+.sub-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  gap: 30px;
+}
+
+.sub-links li {
+  position: relative;
+}
+
+.sub-links a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 600;
+  text-transform: uppercase;
+  padding-bottom: 10px;
+}
+
+/* تمييز الرابط النشط */
+.sub-links li.active a {
+  /* يمكن أن يكون له لون مختلف إذا أردت */
+}
+
+.sub-links li.active:after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 3px; /* سمك الخط تحت HOME */
+  background-color: #fff; /* لون الخط الأبيض */
+}

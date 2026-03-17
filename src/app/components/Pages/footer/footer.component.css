@@ -1,0 +1,12 @@
+footer a:hover {
+  color: #ffd700;
+  text-decoration: none;
+}
+
+footer p, footer li {
+  font-size: 0.95rem;
+}
+
+footer hr {
+  opacity: 0.3;
+}
